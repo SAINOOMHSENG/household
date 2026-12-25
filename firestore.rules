@@ -1,4 +1,5 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -11,17 +12,19 @@ service cloud.firestore {
         return resource.data.members;
       }
 
-      // Anyone signed in who knows the household ID can read it. The ID is a
-      // long random code, and it is only shared between the two phones.
+      // Anyone signed in who knows the household ID can read it.
+      // The ID is a long random code shared only between the two phones.
       allow read: if signedIn();
 
       // The creator must put themselves in as the only member.
+      // We only check the required fields exist, not an exact list,
+      // so the app can include extra fields like jrBudgets or bills.
       allow create: if signedIn()
         && request.resource.data.members == [request.auth.uid]
-        && request.resource.data.keys().hasOnly(['members', 'names', 'budgets', 'exported', 'createdAt']);
+        && request.resource.data.keys().hasAll(['members', 'names', 'budgets', 'exported', 'createdAt']);
 
-      // A member can change the household. Someone joining may only add
-      // themselves to the member list, and may not remove anyone.
+      // A member can change anything.
+      // Someone joining may only add themselves to the member list.
       allow update: if signedIn() && (
         request.auth.uid in members()
         || (
@@ -38,7 +41,9 @@ service cloud.firestore {
         function household() {
           return get(/databases/$(database)/documents/households/$(householdId)).data;
         }
-        allow read, write: if signedIn() && request.auth.uid in household().members;
+
+        allow read, write: if signedIn()
+          && request.auth.uid in household().members;
       }
     }
   }
