@@ -1,6 +1,6 @@
 // Household expenses offline support
-const CACHE = "household-a9a773c734";
-const ASSETS = ["./","./app-AEWV6VMV.js","./apple-touch-icon.png","./chunk-3IRPSJAB.js","./chunk-7FJMP7AK.js","./chunk-AUWXYEB7.js","./chunk-M3ELU2VF.js","./chunk-R76KJOHZ.js","./chunk-SQE76S5B.js","./chunk-X523NJO7.js","./config.js","./dotgothic16.woff2","./firestore.rules","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./index.html","./manifest.json"];
+const CACHE = "household-5ea613d636";
+const ASSETS = ["./","./app-5Q3RWRQF.js","./apple-touch-icon.png","./chunk-3IRPSJAB.js","./chunk-7FJMP7AK.js","./chunk-AUWXYEB7.js","./chunk-M3ELU2VF.js","./chunk-R76KJOHZ.js","./chunk-SQE76S5B.js","./chunk-X523NJO7.js","./config.js","./dotgothic16.woff2","./firestore.rules","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./index.html","./manifest.json","./nunito.woff2"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
